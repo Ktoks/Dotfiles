@@ -1,0 +1,12 @@
+# shellcheck shell=bash
+# Ubuntu settings, sourced from ~/.bashrc when /etc/os-release ID=ubuntu.
+# Created 2026-12-21 when distro-specific bits moved out of ~/.bashrc.
+
+# Editor: prefer the cargo-built helix (~/.cargo/bin/hx), else the package's /usr/bin/hx.
+if [[ -x "$HOME/.cargo/bin/hx" ]]; then
+    export EDITOR="$HOME/.cargo/bin/hx" SYSTEMD_EDITOR="$HOME/.cargo/bin/hx" VISUAL="$HOME/.cargo/bin/hx"
+elif [[ -e "/usr/bin/hx" ]]; then
+    export EDITOR="/usr/bin/hx" SYSTEMD_EDITOR="/usr/bin/hx" VISUAL="/usr/bin/hx"
+else
+    export EDITOR="/usr/bin/vi" SYSTEMD_EDITOR="/usr/bin/vi" VISUAL="/usr/bin/vi"
+fi
