@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-alias winhome='cd /mnt/c/Users/$(whoami)'
 alias aliases='alias | grep -E "config|ls|hx|src"'
 alias config='git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 alias src="source ~/.bashrc"
