@@ -60,7 +60,7 @@ right = ["position", "spacer", "diagnostics", "register", "file-encoding"]
 [keys.normal.g]
 l = "code_action"
 
-[keys.normal."space"]
+[keys.normal.space]
 o = ":config-open"
 r = ":config-reload"
 c = ":buffer-close"
@@ -68,6 +68,14 @@ C-h = "swap_view_left"
 C-l = "swap_view_right"
 C-j = "swap_view_down"
 C-k = "swap_view_up"
+
+# figure this out later, (diffing):
+# v = [
+#   ":diffg",
+#   ":sh echo \"%{selection}\"",
+#   "undo",
+# ]
+# v = ":sh git diff -U0 -- %{buffer_name} | awk -v l=%{cursor_line} '/^@@/ { if (found) exit; match($0, /\\+[0-9]+(,[0-9]+)?/); s=substr($0,RSTART+1,RLENGTH-1); split(s,a,\",\"); start=a[1]; count=(a[2] ? a[2] : 1); end=start+count-1; found=(l>=start && l<=end); if (found) print; next } found { print }'"
 
 [keys.normal]
 # C-y = [
